@@ -10,19 +10,35 @@ import { join } from 'node:path';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
+app.use(express.json());
 const angularApp = new AngularNodeAppEngine();
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Proxy API requests to the backend service
  */
+app.use('/api', async (req, res) => {
+  const backendUrl = process.env['BACKEND_URL'] || 'http://backend:8080';
+  const apiPath = req.originalUrl;
+
+  try {
+    const response = await fetch(`${backendUrl}${apiPath}`, {
+      method: req.method,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(req.headers.authorization && { 'Authorization': req.headers.authorization }),
+      },
+      ...(req.method !== 'GET' && req.method !== 'HEAD' && {
+        body: JSON.stringify(req.body),
+      }),
+    });
+
+    const data = await response.json();
+    res.status(response.status).json(data);
+  } catch (error) {
+    console.error('API proxy error:', error);
+    res.status(500).json({ error: 'Failed to proxy request to backend' });
+  }
+});
 
 /**
  * Serve static files from /browser

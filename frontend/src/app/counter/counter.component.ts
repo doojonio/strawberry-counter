@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 interface CountData {
   buckets: number;
   strawberries: number;
+  strawberriesPerBucket: number;
   totalStrawberries: number;
 }
 
@@ -19,6 +20,7 @@ interface CountData {
 export class CounterComponent implements OnInit {
   buckets: number = 0;
   strawberries: number = 0;
+  strawberriesPerBucket: number = 50;
   totalStrawberries: number = 0;
   password: string = '';
   showPasswordInput: boolean = false;
@@ -39,6 +41,7 @@ export class CounterComponent implements OnInit {
       next: (data) => {
         this.buckets = data.buckets;
         this.strawberries = data.strawberries;
+        this.strawberriesPerBucket = data.strawberriesPerBucket;
         this.totalStrawberries = data.totalStrawberries;
       },
       error: (error) => {
@@ -71,6 +74,7 @@ export class CounterComponent implements OnInit {
       next: (data) => {
         this.buckets = data.buckets;
         this.strawberries = data.strawberries;
+        this.strawberriesPerBucket = data.strawberriesPerBucket;
         this.totalStrawberries = data.totalStrawberries;
         this.errorMessage = '';
         this.successMessage = 'Updated successfully!';

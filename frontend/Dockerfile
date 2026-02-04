@@ -9,13 +9,19 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Production stage with nginx
-FROM nginx:alpine
+# Production stage with Node.js SSR server
+FROM node:20-alpine
 
-COPY --from=builder /app/dist/frontend/browser /usr/share/nginx/html
+WORKDIR /app
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/dist /app/dist
+COPY --from=builder /app/package*.json ./
 
-EXPOSE 80
+RUN npm ci --omit=dev
 
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 4000
+
+ENV PORT=4000
+ENV NODE_ENV=production
+
+CMD ["node", "dist/frontend/server/server.mjs"]

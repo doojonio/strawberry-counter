@@ -9,7 +9,7 @@
       <div class="counter-icon">🪣</div>
       <div class="counter-label">Buckets</div>
       <div class="counter-value">{{ buckets }}</div>
-      <div class="counter-info">{{ buckets * 50 }} strawberries</div>
+      <div class="counter-info">{{ buckets * strawberriesPerBucket }} strawberries</div>
     </div>
 
     <div class="counter-card strawberry-card">
@@ -31,13 +31,13 @@
     </button>
 
     <div class="password-section" *ngIf="showPasswordInput">
-      <input 
-        type="password" 
-        [(ngModel)]="password" 
+      <input
+        type="password"
+        [(ngModel)]="password"
         placeholder="Enter password"
         class="password-input"
       />
-      
+
       <div class="controls-grid">
         <div class="control-group">
           <h3>Buckets</h3>
