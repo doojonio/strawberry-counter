@@ -1,0 +1,5 @@
+strawberry_data.json
+auth.json
+*.md
+.git
+.gitignore

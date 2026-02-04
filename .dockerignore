@@ -1,0 +1,8 @@
+.git
+.gitignore
+*.md
+node_modules
+dist
+.angular
+backend/strawberry_data.json
+backend/auth.json
