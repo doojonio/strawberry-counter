@@ -14,36 +14,10 @@ app.use(express.json());
 const angularApp = new AngularNodeAppEngine();
 
 /**
- * Proxy API requests to the backend service
- */
-app.use('/api', async (req, res) => {
-  const backendUrl = process.env['BACKEND_URL'] || 'http://backend:8080';
-  const apiPath = req.originalUrl;
-
-  try {
-    const response = await fetch(`${backendUrl}${apiPath}`, {
-      method: req.method,
-      headers: {
-        'Content-Type': 'application/json',
-        ...(req.headers.authorization && { 'Authorization': req.headers.authorization }),
-      },
-      ...(req.method !== 'GET' && req.method !== 'HEAD' && {
-        body: JSON.stringify(req.body),
-      }),
-    });
-
-    const data = await response.json();
-    res.status(response.status).json(data);
-  } catch (error) {
-    console.error('API proxy error:', error);
-    res.status(500).json({ error: 'Failed to proxy request to backend' });
-  }
-});
-
-/**
- * Serve static files from /browser
+ * Serve static files from /browser under /strawberry-counter
  */
 app.use(
+  '/strawberry-counter',
   express.static(browserDistFolder, {
     maxAge: '1y',
     index: false,
@@ -52,9 +26,9 @@ app.use(
 );
 
 /**
- * Handle all other requests by rendering the Angular application.
+ * Handle all requests under /strawberry-counter by rendering the Angular application.
  */
-app.use((req, res, next) => {
+app.use('/strawberry-counter', (req, res, next) => {
   angularApp
     .handle(req)
     .then((response) =>

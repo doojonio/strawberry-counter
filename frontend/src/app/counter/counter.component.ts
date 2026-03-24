@@ -27,7 +27,7 @@ export class CounterComponent implements OnInit {
   errorMessage: string = '';
   successMessage: string = '';
 
-  private apiUrl = '/api';
+  private apiUrl = '/api/strawberry-counter';
 
   constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 

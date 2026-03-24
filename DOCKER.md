@@ -17,7 +17,7 @@ This guide explains how to deploy the Strawberry Counter application using Docke
    ```
 
 2. **Access the application:**
-   - Frontend: http://localhost
+   - Frontend: http://localhost:4000
    - Backend API: http://localhost:8080
 
 3. **View logs:**
@@ -42,14 +42,14 @@ This guide explains how to deploy the Strawberry Counter application using Docke
   - `strawberry_data.json` - Counter data
   - `auth.json` - Password configuration
 
-#### Frontend (Angular + Nginx)
-- **Port:** 80
-- **Image:** Multi-stage build (Node.js build + Nginx serve)
-- **Nginx configuration:** Includes proxy to backend at `/api`
+#### Frontend (Angular SSR)
+- **Port:** 4000
+- **Image:** Multi-stage build (Node.js build + Node.js SSR server)
+- **SSR Server:** Angular Universal with Express
 - **Features:**
-  - Gzip compression
-  - SPA routing support
-  - Reverse proxy to backend
+  - Server-Side Rendering
+  - API proxy to backend at `/api`
+  - Built-in Express server
 
 ### Network
 
@@ -94,7 +94,7 @@ Edit `docker-compose.yml` to change exposed ports:
 services:
   frontend:
     ports:
-      - "8000:80"  # Change 8000 to your desired port
+      - "8000:4000"  # Change 8000 to your desired port
   backend:
     ports:
       - "9000:8080"  # Change 9000 to your desired port

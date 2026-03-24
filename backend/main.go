@@ -11,8 +11,9 @@ import (
 )
 
 type StrawberryData struct {
-	Buckets      int `json:"buckets"`
-	Strawberries int `json:"strawberries"`
+	Buckets             int `json:"buckets"`
+	Strawberries        int `json:"strawberries"`
+	StrawberriesPerBucket int `json:"strawberriesPerBucket"`
 }
 
 type AuthData struct {
@@ -22,14 +23,14 @@ type AuthData struct {
 const (
 	dataFile     = "strawberry_data.json"
 	authFile     = "auth.json"
-	strawberryPerBucket = 50
+	defaultStrawberriesPerBucket = 500
 )
 
 func main() {
 	initializeFiles()
 
-	http.HandleFunc("/api/count", handleGetCount)
-	http.HandleFunc("/api/count/update", handleUpdateCount)
+	http.HandleFunc("/api/strawberry-counter/count", handleGetCount)
+	http.HandleFunc("/api/strawberry-counter/count/update", handleUpdateCount)
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
@@ -51,7 +52,7 @@ func main() {
 
 func initializeFiles() {
 	if _, err := os.Stat(dataFile); os.IsNotExist(err) {
-		data := StrawberryData{Buckets: 0, Strawberries: 0}
+		data := StrawberryData{Buckets: 0, Strawberries: 0, StrawberriesPerBucket: defaultStrawberriesPerBucket}
 		saveData(data)
 	}
 
@@ -69,6 +70,9 @@ func loadData() (StrawberryData, error) {
 		return data, err
 	}
 	err = json.Unmarshal(file, &data)
+	if data.StrawberriesPerBucket == 0 {
+		data.StrawberriesPerBucket = defaultStrawberriesPerBucket
+	}
 	return data, err
 }
 
@@ -112,11 +116,12 @@ func handleGetCount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	totalStrawberries := data.Buckets*strawberryPerBucket + data.Strawberries
+	totalStrawberries := data.Buckets*data.StrawberriesPerBucket + data.Strawberries
 	response := map[string]interface{}{
-		"buckets":           data.Buckets,
-		"strawberries":      data.Strawberries,
-		"totalStrawberries": totalStrawberries,
+		"buckets":             data.Buckets,
+		"strawberries":        data.Strawberries,
+		"strawberriesPerBucket": data.StrawberriesPerBucket,
+		"totalStrawberries":   totalStrawberries,
 	}
 
 	json.NewEncoder(w).Encode(response)
@@ -202,12 +207,13 @@ func handleUpdateCount(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	totalStrawberries := data.Buckets*strawberryPerBucket + data.Strawberries
+	totalStrawberries := data.Buckets*data.StrawberriesPerBucket + data.Strawberries
 	response := map[string]interface{}{
-		"buckets":           data.Buckets,
-		"strawberries":      data.Strawberries,
-		"totalStrawberries": totalStrawberries,
-		"message":           "Count updated successfully",
+		"buckets":             data.Buckets,
+		"strawberries":        data.Strawberries,
+		"strawberriesPerBucket": data.StrawberriesPerBucket,
+		"totalStrawberries":   totalStrawberries,
+		"message":             "Count updated successfully",
 	}
 
 	json.NewEncoder(w).Encode(response)

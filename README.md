@@ -116,11 +116,14 @@ Updates strawberry count (requires password in Authorization header)
 - **Backend Port**: 8080 (configured in `backend/main.go`)
 - **Frontend Port**: 4200 (default Angular dev server)
 - **Password**: Edit `backend/auth.json` to change
-- **Strawberries per Bucket**: 50 (configured in `backend/main.go`)
+- **Strawberries per Bucket**: Configurable in `backend/strawberry_data.json` (default: 50)
 
 ## Data Persistence
 
 - Strawberry counts are stored in `backend/strawberry_data.json`
+  - `buckets`: Number of buckets
+  - `strawberries`: Number of individual strawberries
+  - `strawberriesPerBucket`: How many strawberries per bucket (default: 50)
 - Password is stored in `backend/auth.json`
 - Both files are created automatically on first run
 
@@ -148,7 +151,7 @@ docker-compose down
 ```
 
 The application will be available at:
-- **Frontend**: http://localhost
+- **Frontend**: http://localhost:4000
 - **Backend API**: http://localhost:8080
 
 Data is persisted in a Docker volume, ensuring your strawberry counts survive container restarts.
