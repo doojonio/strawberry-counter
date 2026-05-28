@@ -12,6 +12,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideClientHydration(withEventReplay()),
     provideHttpClient(withFetch()),
-    { provide: APP_BASE_HREF, useValue: '/strawberry-counter/' }
-  ]
+    { provide: APP_BASE_HREF, useValue: '/' },
+  ],
 };

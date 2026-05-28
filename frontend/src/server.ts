@@ -14,10 +14,10 @@ app.use(express.json());
 const angularApp = new AngularNodeAppEngine();
 
 /**
- * Serve static files from /browser under /strawberry-counter
+ * Serve static files from /browser
  */
 app.use(
-  '/strawberry-counter',
+  '/',
   express.static(browserDistFolder, {
     maxAge: '1y',
     index: false,
@@ -26,14 +26,12 @@ app.use(
 );
 
 /**
- * Handle all requests under /strawberry-counter by rendering the Angular application.
+ * Handle all requests by rendering the Angular application.
  */
-app.use('/strawberry-counter', (req, res, next) => {
+app.use('/', (req, res, next) => {
   angularApp
     .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
+    .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
     .catch(next);
 });
 
